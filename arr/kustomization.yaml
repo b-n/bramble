@@ -3,8 +3,8 @@ kind: Kustomization
 namespace: arr
 images:
 - name: lscr.io/linuxserver/jellyfin
-  newTag: 12.4ubu2604-ls61
-  digest: sha256:1c60c32d1de1529cc58ea6c7879dd47f89d0d88082b085a66214243de3150b5c
+  newTag: 12.4ubu2604-ls62
+  digest: sha256:9f26191bf81291cc4b5daf8459813b28bbeec8f3ded052d0c17cba892b261f6d
 - name: lscr.io/linuxserver/prowlarr
   newTag: 3.1.0
   digest: sha256:2806c9b763810589c42157730d547c293639e55c7610e9f5069314854639ec48
