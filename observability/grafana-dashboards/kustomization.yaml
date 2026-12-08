@@ -3,5 +3,6 @@ kind: Kustomization
 
 namespace: observability
 
-resources:
-- air.yaml
+resources: []
+# soon
+# - air.yaml
