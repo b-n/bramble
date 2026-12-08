@@ -4,7 +4,7 @@ metadata:
   name: grafana
   namespace: observability
   labels:
-    dashboards: "grafana"
+    instance: "grafana"
 spec:
   config:
     auth.generic_oauth:
