@@ -29,8 +29,18 @@ spec:
       enabled: "false"
     log.console:
       level: info
+  # Grafana is almost entirely stateless, apart from grafana.db which might hold some user prefs
+  persistentVolumeClaim:
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 10Gi
+      storageClassName: nfs
   deployment:
     spec:
+      strategy: Recreate
       template:
         spec:
           containers:
@@ -44,3 +54,7 @@ spec:
                 memory: 384Mi
               limits:
                 memory: 384Mi
+            volumes:
+            - name: grafana-data
+              persistentVolumeClaim:
+                claimName: grafana-pvc
