@@ -55,8 +55,8 @@ spec:
       existintgSecret: grafana
       passwordKey: admin-password
       userKey: admin-user
-    command:
-    - "sh"
-    - "-c"
-    - "grafana-cli admin reset-admin-password ${GF_SECURITY_ADMIN_PASSWORD} && /run.sh"
+    # command:
+    # - "sh"
+    # - "-c"
+    # - "grafana-cli admin reset-admin-password ${GF_SECURITY_ADMIN_PASSWORD} && /run.sh"
     envFromSecret: grafana-env
