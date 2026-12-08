@@ -55,7 +55,7 @@ spec:
                 memory: 384Mi
               limits:
                 memory: 384Mi
-            volumes:
-            - name: grafana-data
-              persistentVolumeClaim:
-                claimName: grafana-pvc
+          volumes:
+          - name: grafana-data
+            persistentVolumeClaim:
+              claimName: grafana-pvc
