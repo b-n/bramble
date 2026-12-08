@@ -40,7 +40,8 @@ spec:
       storageClassName: nfs
   deployment:
     spec:
-      strategy: Recreate
+      strategy:
+        type: Recreate
       template:
         spec:
           containers:
