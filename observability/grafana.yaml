@@ -8,9 +8,9 @@ metadata:
 spec:
   config:
     auth.generic_oauth:
-      enabled: true
+      enabled: "true"
       name: Keycloak-OAuth
-      allow_sign_up: true
+      allow_sign_up: "true"
       client_id: grafana
       client_secret: ${KEYCLOAK_CLIENT_SECRET}
       scopes: openid profile email offline_access roles
@@ -21,12 +21,12 @@ spec:
       token_url: https://keycloak.bennaylor.dev/realms/master/protocol/openid-connect/token
       api_url: https://keycloak.bennaylor.dev/realms/master/protocol/openid-connect/userinfo
       role_attribute_path: "contains(resource_access.grafana.roles[*], 'admin') && 'Admin' || contains(resource_access.grafana.roles[*], 'editor') && 'Editor' || 'Viewer'"
-      allow_assign_grafana_admin: true
+      allow_assign_grafana_admin: "true"
     server:
-      enable_gzip: true
+      enable_gzip: "true"
       root_url: https://grafana.bennaylor.dev
     unified_alerting:
-      enabled: false
+      enabled: "false"
     log.console:
       level: info
   deployment:
