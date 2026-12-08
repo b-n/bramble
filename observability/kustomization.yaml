@@ -14,6 +14,7 @@ resources:
 - prometheus.yaml
 - httproute-prometheus.yaml
 # Grafana
+- https://github.com/grafana/grafana-operator/releases/v5.26.0/download/kustomize-cluster_scoped.yaml
 - helmchart-grafana.yaml
 - httproute-grafana.yaml
 # Node-exporter
