@@ -1,4 +1,4 @@
-apiVersion: dashboard.grafana.app/v1beta1
+apiVersion: grafana.integreatly.org/v1beta1
 kind: Dashboard
 metadata:
   name: na8bwh2
