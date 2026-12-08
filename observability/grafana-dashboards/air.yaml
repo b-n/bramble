@@ -2,6 +2,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaManifest
 metadata:
   name: dashboard-air
+  namespace: observability
 spec:
   instanceSelector:
     matchLabels:
