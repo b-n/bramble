@@ -35,6 +35,9 @@ spec:
         spec:
           containers:
           - name: grafana
+            envFrom:
+            - secretRef:
+                name: grafana-env
             resources:
               requests:
                 cpu: 200m
