@@ -6,9 +6,10 @@ metadata:
 spec:
   instanceSelector:
     matchLabels:
-      instance: "grafana"
+      instance: grafana
   datasource:
     name: prometheus
     type: prometheus
+    access: proxy
     url: http://prometheus-operated.observability.svc.cluster.local.:9090
     isDefault: true
