@@ -24,11 +24,11 @@ resources:
 - service-matter-server.yaml
 images:
 - name: ghcr.io/esphome/esphome
-  newTag: 2026.10.2
-  digest: sha256:4a918585150e95e7675be84a347384ff308fde1bd32d0e4472666e1252cc0e8f
+  newTag: 2026.11.3
+  digest: sha256:8a5dce607bbb74329710d272a093a77f4259cd5c57a072e59241f1239454f58f
 - name: ghcr.io/home-assistant/home-assistant
-  newTag: 2026.11.1
-  digest: sha256:6785d1eca68747a524c156faae1b139ed415c07357386ae6fe17291986e59e82
+  newTag: 2026.12.2
+  digest: sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d
 - name: ghcr.io/matter-js/matterjs-server
-  newTag: 1.6.0
-  digest: sha256:9eb98c839d0b4b07f9230b96ad52de570f7f2a7c286c5992b4c04b6b26c08a3f
+  newTag: 1.6.1
+  digest: sha256:5591f9f65926ca4b13b34cfd9c9888cb9d9ee9f147fe0b04c8e025cbeeee0eb7
