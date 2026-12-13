@@ -2,38 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-# Shared
+- appset.yaml
 - ns.yaml
 - gateway.yaml
 - ../ext/middlewares
 - certificate.yaml
-# Prometheus
-- serviceaccount-prometheus.yaml
-- clusterrole-prometheus.yaml
-- clusterrolebinding-prometheus.yaml
-- prometheus.yaml
-- httproute-prometheus.yaml
-# Grafana
-- https://github.com/grafana/grafana-operator/releases/download/v5.26.0/kustomize-cluster_scoped.yaml
-- grafana.yaml
-- grafanadatasource.yaml
-- grafana-dashboards/
-- httproute-grafana.yaml
-# Node-exporter
-- node-exporter/
-# kube-state-metrics
-- kube-state-metrics/
-
-generators:
-- |-
-  apiVersion: viaduct.ai/v1
-  kind: ksops
-  metadata:
-    name: observability
-    annotations:
-      config.kubernetes.io/function: |
-        exec:
-          path: ksops
-  files:
-  - secret-k3s-server-scrape.enc.yaml
-  - secret-grafana-env.enc.yaml
