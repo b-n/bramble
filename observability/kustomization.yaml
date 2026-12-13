@@ -18,7 +18,6 @@ resources:
 - grafana.yaml
 - grafanadatasource.yaml
 - grafana-dashboards/
-- helmchart-grafana.yaml
 - httproute-grafana.yaml
 # Node-exporter
 - node-exporter/
