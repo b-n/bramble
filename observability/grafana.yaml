@@ -24,7 +24,7 @@ spec:
       allow_assign_grafana_admin: "true"
     server:
       enable_gzip: "true"
-      root_url: http://localhost:3000
+      root_url: https://grafana.bennaylor.dev/
     unified_alerting:
       enabled: "false"
     log.console:
