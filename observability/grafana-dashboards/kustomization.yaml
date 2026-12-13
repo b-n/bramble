@@ -5,3 +5,13 @@ namespace: observability
 
 resources:
 - air.yaml
+- cert-manager.yaml
+- k8s-dashboard.yaml
+- kubernetes-api-server.yaml
+- kubernetes-core-dns.yaml
+- kubernetes-global.yaml
+- kubernetes-namespaces.yaml
+- kubernetes-nodes.yaml
+- kubernetes-pods.yaml
+- node-exporter.yaml
+- prometheus.yaml
