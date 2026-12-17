@@ -17,15 +17,15 @@ resources:
 # - warehouse-node-exporter.yaml
 # - warehouse-prometheus.yaml
 
-# generators:
-# - |-
-#   apiVersion: viaduct.ai/v1
-#   kind: ksops
-#   metadata:
-#     name: kp-bramble-observability
-#     annotations:
-#       config.kubernetes.io/function: |
-#         exec:
-#           path: ksops
-#   files:
-#   - ./secret-bramble-git.enc.yaml
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: kp-bramble-observability
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secret-bramble-git.enc.yaml
