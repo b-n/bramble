@@ -7,10 +7,10 @@ images:
   digest: sha256:56ebae1f05cf14eee21da9321bc7e00f68c3522ac47091adb38b6104182710b9
 - name: lscr.io/linuxserver/prowlarr
   newTag: 3.1.0
-  digest: sha256:2806c9b763810589c42157730d547c293639e55c7610e9f5069314854639ec48
+  digest: sha256:1aa1afd6c10534389d0659d61108d9a5a983dff0e7e03e39c93b53a64c2df0e0
 - name: lscr.io/linuxserver/transmission
   newTag: 4.1.5
-  digest: sha256:5965c4fa29bdc5f2da0be179e12724c80c4afce1a839fcec265d534bd414c180
+  digest: sha256:1e4550fd5a2ad828a77b80f7ebdebf1d28d1b442f6047a9dd4c307e4a3666a2a
 - name: mirror.gcr.io/lipanski/docker-static-website
   newTag: 2.6.0
   digest: sha256:66a530684a934a9b94f65a90f286cba291a7daf4dd7d55dcc17f217915056cd5
