@@ -12,6 +12,7 @@ resources:
 - ns.yaml
 - cpt-containers.yaml
 - cpt-git-only.yaml
+- cpt-git-kustomize.yaml
 - cpt-helmchart-https.yaml
 - cpt-helmchart-oci.yaml
 
