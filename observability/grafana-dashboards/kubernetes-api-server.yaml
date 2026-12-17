@@ -1,0 +1,1355 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaManifest
+metadata:
+  name: dashboard-kubernetes-api-server
+spec:
+  instanceSelector:
+    matchLabels:
+      instance: grafana
+  template:
+    apiVersion: dashboard.grafana.app/v2
+    kind: Dashboard
+    metadata:
+      name: k8s_system_apisrv
+    spec:
+      annotations:
+      - kind: AnnotationQuery
+        spec:
+          query:
+            kind: DataQuery
+            group: datasource
+            version: v0
+            spec:
+              limit: 100
+              matchAny: false
+              tags: []
+              type: dashboard
+            labels:
+              grafana.app/export-label: datasource-1
+          enable: true
+          hide: true
+          iconColor: rgba(0, 211, 255, 1)
+          name: Annotations & Alerts
+          builtIn: true
+          legacyOptions:
+            type: dashboard
+      - kind: AnnotationQuery
+        spec:
+          query:
+            kind: DataQuery
+            group: datasource
+            version: v0
+            spec:
+              limit: 100
+              matchAny: false
+              tags:
+              - terraform
+              type: tags
+            labels:
+              grafana.app/export-label: datasource-1
+          enable: true
+          hide: false
+          iconColor: "#5c4ee5"
+          name: terraform
+      - kind: AnnotationQuery
+        spec:
+          query:
+            kind: DataQuery
+            group: datasource
+            version: v0
+            spec:
+              limit: 100
+              matchAny: false
+              tags:
+              - oncall
+              type: tags
+            labels:
+              grafana.app/export-label: datasource-1
+          enable: true
+          hide: false
+          iconColor: red
+          name: oncall
+      cursorSync: Crosshair
+      description: >-
+        This is a modern API Server dashboard for your Kubernetes cluster(s). Made
+        for kube-prometheus-stack and take advantage of the latest Grafana features.
+        GitHub repository: https://github.com/dotdc/grafana-dashboards-kubernetes
+      editable: true
+      elements:
+        panel-38:
+          kind: Panel
+          spec:
+            id: 38
+            title: API Server - HTTP Requests by code
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum by (code)
+                          (rate(apiserver_request_total{cluster=~"$cluster"}[$__rate_interval]))
+                        interval: $resolution
+                        legendFormat: "{{ code }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: multi
+                    sort: desc
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-39:
+          kind: Panel
+          spec:
+            id: 39
+            title: API Server - HTTP Requests by verb
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum by (verb)
+                          (rate(apiserver_request_total{cluster=~"$cluster"}[$__rate_interval]))
+                        interval: $resolution
+                        legendFormat: "{{ verb}}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: multi
+                    sort: desc
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-40:
+          kind: Panel
+          spec:
+            id: 40
+            title: API Server - Stacked HTTP Requests by instance
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum(rate(apiserver_request_total{cluster=~"$cluster"}[$__rate_interval]))
+                          by (instance)
+                        interval: $resolution
+                        legendFormat: "{{ instance }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: single
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: normal
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-42:
+          kind: Panel
+          spec:
+            id: 42
+            title: API Server - Health Status
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: up{cluster=~"$cluster", job=~"$job"}
+                        interval: ""
+                        legendFormat: "{{ instance }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: stat
+              version: 10.0.1
+              spec:
+                options:
+                  colorMode: background
+                  graphMode: none
+                  justifyMode: auto
+                  orientation: horizontal
+                  reduceOptions:
+                    calcs:
+                    - lastNotNull
+                    fields: ""
+                    values: false
+                  textMode: value_and_name
+                fieldConfig:
+                  defaults:
+                    mappings:
+                    - type: value
+                      options:
+                        "0":
+                          text: DOWN
+                        "1":
+                          text: UP
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: red
+                      - value: 1
+                        color: green
+                  overrides: []
+        panel-47:
+          kind: Panel
+          spec:
+            id: 47
+            title: API Server - CPU Usage by instance
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          rate(process_cpu_seconds_total{cluster=~"$cluster",
+                          job=~"$job"}[$__rate_interval])
+                        interval: $resolution
+                        legendFormat: "{{ instance }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: single
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: percent
+                    decimals: 2
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-48:
+          kind: Panel
+          spec:
+            id: 48
+            title: API Server - Memory Usage by instance
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          process_resident_memory_bytes{cluster=~"$cluster",
+                          job=~"$job"}
+                        interval: $resolution
+                        legendFormat: "{{ instance }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: single
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: bytes
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-50:
+          kind: Panel
+          spec:
+            id: 50
+            title: API Server - Errors by Instance
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum by(instance)
+                          (rate(apiserver_request_total{code=~"5..",
+                          cluster=~"$cluster", job=~"$job"}[$__rate_interval]))
+                           / (sum by(instance) (rate(apiserver_request_total{cluster=~"$cluster", job=~"$job"}[$__rate_interval])) > 0)
+                        interval: $resolution
+                        legendFormat: "{{ instance }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: single
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-51:
+          kind: Panel
+          spec:
+            id: 51
+            title: API Server - Errors by verb
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum by(verb) (rate(apiserver_request_total{code=~"5..",
+                          cluster=~"$cluster", job=~"$job"}[$__rate_interval]))
+                           / (sum by(verb) (rate(apiserver_request_total{cluster=~"$cluster", job=~"$job"}[$__rate_interval])) > 0)
+                        interval: $resolution
+                        legendFormat: "{{ verb }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-53:
+          kind: Panel
+          spec:
+            id: 53
+            title: API Server - HTTP Requests Latency by instance
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum(rate(apiserver_request_duration_seconds_sum{cluster=~"$cluster",
+                          job=~"$job"}[$__rate_interval])) by (instance)
+
+                          /
+
+                          sum(rate(apiserver_request_duration_seconds_count{cluster=~"$cluster",
+                          job=~"$job"}[$__rate_interval])) by (instance)
+                        interval: $resolution
+                        legendFormat: "{{ instance }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: single
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: ms
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-54:
+          kind: Panel
+          spec:
+            id: 54
+            title: API Server - HTTP Requests Latency by verb
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum(rate(apiserver_request_duration_seconds_sum{cluster=~"$cluster",
+                          job=~"$job"}[$__rate_interval])) by (verb)
+
+                          /
+
+                          sum(rate(apiserver_request_duration_seconds_count{cluster=~"$cluster",
+                          job=~"$job"}[$__rate_interval])) by (verb)
+                        interval: $resolution
+                        legendFormat: "{{ verb }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: multi
+                    sort: desc
+                fieldConfig:
+                  defaults:
+                    unit: ms
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-56:
+          kind: Panel
+          spec:
+            id: 56
+            title: API Server - Work Queue by instance
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: >-
+                          sum(workqueue_depth{cluster=~"$cluster", job=~"$job"})
+                          by (instance)
+                        interval: $resolution
+                        legendFormat: "{{ instance }}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 8.3.3
+              spec:
+                options:
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    mode: single
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      drawStyle: line
+                      fillOpacity: 25
+                      gradientMode: opacity
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      lineInterpolation: smooth
+                      lineWidth: 2
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-60:
+          kind: Panel
+          spec:
+            id: 60
+            title: Deprecated Kubernetes Resources
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      datasource:
+                        name: ${datasource}
+                      spec:
+                        exemplar: true
+                        expr: apiserver_requested_deprecated_apis{cluster=~"$cluster"}
+                        interval: ""
+                        legendFormat: ""
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                    refId: A
+                    hidden: false
+                transformations:
+                - kind: Transformation
+                  group: labelsToFields
+                  spec:
+                    options:
+                      keepLabels:
+                      - group
+                      - job
+                      - removed_release
+                      - resource
+                      - version
+                      - name
+                      mode: columns
+                - kind: Transformation
+                  group: merge
+                  spec:
+                    options: {}
+                - kind: Transformation
+                  group: organize
+                  spec:
+                    options:
+                      excludeByName:
+                        Time: true
+                        Value: true
+                        job: true
+                      indexByName:
+                        Time: 6
+                        Value: 7
+                        group: 1
+                        job: 5
+                        namespace: 0
+                        removed_release: 4
+                        resource: 3
+                        version: 2
+                      renameByName: {}
+                - kind: Transformation
+                  group: groupBy
+                  spec:
+                    options:
+                      fields:
+                        group:
+                          aggregations:
+                          - lastNotNull
+                          operation: groupby
+                        job:
+                          aggregations: []
+                          operation: groupby
+                        namespace:
+                          aggregations:
+                          - lastNotNull
+                          operation: groupby
+                        removed_release:
+                          aggregations: []
+                          operation: groupby
+                        resource:
+                          aggregations:
+                          - lastNotNull
+                          operation: groupby
+                        version:
+                          aggregations: []
+                          operation: groupby
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: table
+              version: 10.0.1
+              spec:
+                options:
+                  cellHeight: sm
+                  footer:
+                    countRows: false
+                    fields: ""
+                    reducer:
+                    - sum
+                    show: false
+                  showHeader: true
+                  sortBy:
+                  - desc: false
+                    displayName: removed_release
+                fieldConfig:
+                  defaults:
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: null
+                        color: green
+                      - value: 80
+                        color: red
+                    custom:
+                      align: auto
+                      cellOptions:
+                        type: auto
+                      inspect: false
+                  overrides:
+                  - matcher:
+                      id: byName
+                      options: __name__
+                    properties:
+                    - id: custom.width
+                      value: 188
+      layout:
+        kind: GridLayout
+        spec:
+          items:
+          - kind: GridLayoutItem
+            spec:
+              x: 0
+              "y": 0
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-42
+          - kind: GridLayoutItem
+            spec:
+              x: 12
+              "y": 0
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-60
+          - kind: GridLayoutItem
+            spec:
+              x: 0
+              "y": 8
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-38
+          - kind: GridLayoutItem
+            spec:
+              x: 12
+              "y": 8
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-39
+          - kind: GridLayoutItem
+            spec:
+              x: 0
+              "y": 16
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-53
+          - kind: GridLayoutItem
+            spec:
+              x: 12
+              "y": 16
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-54
+          - kind: GridLayoutItem
+            spec:
+              x: 0
+              "y": 24
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-50
+          - kind: GridLayoutItem
+            spec:
+              x: 12
+              "y": 24
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-51
+          - kind: GridLayoutItem
+            spec:
+              x: 0
+              "y": 32
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-40
+          - kind: GridLayoutItem
+            spec:
+              x: 12
+              "y": 32
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-56
+          - kind: GridLayoutItem
+            spec:
+              x: 0
+              "y": 40
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-47
+          - kind: GridLayoutItem
+            spec:
+              x: 12
+              "y": 40
+              width: 12
+              height: 8
+              element:
+                kind: ElementReference
+                name: panel-48
+      links: []
+      liveNow: false
+      preload: false
+      tags:
+      - Kubernetes
+      - Prometheus
+      timeSettings:
+        from: now-1h
+        to: now
+        autoRefresh: 30s
+        autoRefreshIntervals:
+        - 5s
+        - 10s
+        - 30s
+        - 1m
+        - 5m
+        - 15m
+        - 30m
+        - 1h
+        - 2h
+        - 1d
+        hideTimepicker: false
+        fiscalYearStartMonth: 0
+      title: Kubernetes / System / API Server
+      variables:
+      - kind: DatasourceVariable
+        spec:
+          name: datasource
+          pluginId: prometheus
+          refresh: onDashboardLoad
+          regex: ""
+          current:
+            text: ""
+            value: ""
+          options: []
+          multi: false
+          includeAll: false
+          hide: dontHide
+          skipUrlSync: false
+          allowCustomValue: true
+      - kind: QueryVariable
+        spec:
+          name: cluster
+          current:
+            text: ""
+            value: ""
+          hide: dontHide
+          refresh: onDashboardLoad
+          skipUrlSync: false
+          query:
+            kind: DataQuery
+            group: prometheus
+            version: v0
+            datasource:
+              name: ${datasource}
+            spec:
+              qryType: 1
+              query: label_values(kube_node_info,cluster)
+              refId: PrometheusVariableQueryEditor-VariableQuery
+            labels:
+              grafana.app/export-label: prometheus-1
+          regex: ""
+          sort: alphabeticalAsc
+          definition: label_values(kube_node_info,cluster)
+          options: []
+          multi: false
+          includeAll: false
+          allowCustomValue: true
+      - kind: CustomVariable
+        spec:
+          name: resolution
+          query: 1s, 15s, 30s, 1m, 3m, 5m
+          current:
+            text: 30s
+            value: 30s
+          options:
+          - selected: false
+            text: 1s
+            value: 1s
+          - selected: false
+            text: 15s
+            value: 15s
+          - selected: true
+            text: 30s
+            value: 30s
+          - selected: false
+            text: 1m
+            value: 1m
+          - selected: false
+            text: 3m
+            value: 3m
+          - selected: false
+            text: 5m
+            value: 5m
+          multi: false
+          includeAll: false
+          hide: dontHide
+          skipUrlSync: false
+          allowCustomValue: true
+      - kind: QueryVariable
+        spec:
+          name: job
+          current:
+            text: ""
+            value: ""
+          hide: dontHide
+          refresh: onDashboardLoad
+          skipUrlSync: false
+          query:
+            kind: DataQuery
+            group: prometheus
+            version: v0
+            datasource:
+              name: ${datasource}
+            spec:
+              qryType: 1
+              query: label_values(apiserver_request_total{cluster="$cluster"}, job)
+              refId: PrometheusVariableQueryEditor-VariableQuery
+            labels:
+              grafana.app/export-label: prometheus-1
+          regex: ""
+          sort: alphabeticalAsc
+          definition: label_values(apiserver_request_total{cluster="$cluster"}, job)
+          options: []
+          multi: true
+          includeAll: false
+          allowCustomValue: true
+      preferences:
+        layout:
+          kind: GridLayout
+          spec:
+            items: []

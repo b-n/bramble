@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bramble-observability-children
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+  - git:
+      repoURL: https://github.com/b-n/bramble.git
+      revision: main
+      directories:
+      - path: observability/*
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: "bramble-observability-{{ .path.basename }}"
+      annotations:
+        kargo.akuity.io/authorized-stage: kp-bramble-observability:live-{{ .path.basename }}
+    spec:
+      project: bramble
+      source:
+        repoURL: https://github.com/b-n/bramble.git
+        targetRevision: main
+        path: "{{ .path.path }}"
+      destination:
+        name: bramble
+        namespace: observability
+      syncPolicy:
+        automated:
+          prune: false
+          selfHeal: true
+        syncOptions:
+        - FailOnSharedResource=true
+        - ApplyOutOfSyncOnly=true
+        - ServerSideApply=true
+  ignoreApplicationDifferences:
+  - jsonPointers:
+    - /spec/source/targetRevision
+    - /spec/syncPolicy/automated
