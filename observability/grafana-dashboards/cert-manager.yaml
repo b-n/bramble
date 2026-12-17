@@ -1,0 +1,1406 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaManifest
+metadata:
+  name: dashboard-cert-manager
+spec:
+  instanceSelector:
+    matchLabels:
+      instance: grafana
+  template:
+    apiVersion: dashboard.grafana.app/v2
+    kind: Dashboard
+    metadata:
+      name: u6M5igpWk
+    spec:
+      annotations:
+      - kind: AnnotationQuery
+        spec:
+          query:
+            kind: DataQuery
+            group: ""
+            version: v0
+            spec: {}
+          enable: true
+          hide: true
+          iconColor: rgba(0, 211, 255, 1)
+          name: Annotations & Alerts
+          builtIn: true
+          legacyOptions:
+            type: dashboard
+      cursorSync: "Off"
+      description: >-
+        Monitors Kubernetes deployments in cluster using Prometheus. Shows overall
+        cluster CPU / Memory of deployments, replicas in each deployment. Uses Kube
+        state metrics and cAdvisor metrics (741)
+      editable: true
+      elements:
+        panel-13:
+          kind: Panel
+          spec:
+            id: 13
+            title: Certificate Ready Status
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: sum(certmanager_certificate_ready_status) BY (condition)
+                        format: time_series
+                        intervalFactor: 2
+                        legendFormat: "{{condition}}"
+                        step: 1800
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: right
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    min: 0
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 0
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-15:
+          kind: Panel
+          spec:
+            id: 15
+            title: Time Left
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: prometheus
+                      version: v0
+                      spec:
+                        expr: >-
+                          sort_desc(
+                          sum(certmanager_certificate_expiration_timestamp_seconds{exported_namespace=~"$Namespace"}
+                          - time()) BY (name,exported_namespace) )
+                        instant: true
+                        legendFormat: " {{exported_namespace}} / {{name}}"
+                      labels:
+                        grafana.app/export-label: prometheus-1
+                        grafana.app/export-datasource-name: prometheus
+                    refId: A
+                    hidden: false
+                transformations:
+                - kind: Transformation
+                  group: seriesToRows
+                  spec:
+                    options:
+                      reducers: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: table
+              version: 12.3.1
+              spec:
+                options:
+                  cellHeight: sm
+                  showHeader: true
+                fieldConfig:
+                  defaults:
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    custom:
+                      align: auto
+                      cellOptions:
+                        type: auto
+                      footer:
+                        reducers: []
+                      inspect: false
+                  overrides:
+                  - matcher:
+                      id: byName
+                      options: Time
+                    properties:
+                    - id: displayName
+                      value: Time
+                    - id: custom.align
+                  - matcher:
+                      id: byName
+                      options: Value
+                    properties:
+                    - id: displayName
+                      value: Time Left
+                    - id: unit
+                      value: dtdurations
+                    - id: decimals
+                      value: 2
+                    - id: custom.cellOptions
+                      value:
+                        type: color-background
+                    - id: custom.align
+                    - id: thresholds
+                      value:
+                        mode: absolute
+                        steps:
+                        - color: rgba(245, 54, 54, 0.9)
+                          value: 0
+                        - color: rgba(237, 129, 40, 0.89)
+                          value: 2592000
+                        - color: rgba(50, 172, 45, 0.97)
+                          value: 5184000
+                        - value: 7776000
+                  - matcher:
+                      id: byName
+                      options: Metric
+                    properties:
+                    - id: displayName
+                      value: Certificate
+                    - id: unit
+                      value: short
+                    - id: decimals
+                      value: 2
+                    - id: custom.align
+        panel-16:
+          kind: Panel
+          spec:
+            id: 16
+            title: Time Left
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(certmanager_certificate_expiration_timestamp_seconds{exported_namespace=~"$Namespace"}
+                          - time()) BY (name,exported_namespace)
+                        instant: false
+                        intervalFactor: 1
+                        legendFormat: " {{exported_namespace}} / {{name}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: right
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: asc
+                fieldConfig:
+                  defaults:
+                    unit: s
+                    decimals: 2
+                    min: 0
+                    max: 7776000
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 0
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-22:
+          kind: Panel
+          spec:
+            id: 22
+            title: Overall requests per 2m
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-24:
+          kind: Panel
+          spec:
+            id: 24
+            title: /directory
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/directory"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-26:
+          kind: Panel
+          spec:
+            id: 26
+            title: Total requests
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: sum(certmanager_http_acme_client_request_count)
+                        instant: true
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions:
+                  maxDataPoints: 100
+            vizConfig:
+              kind: VizConfig
+              group: stat
+              version: 12.3.1
+              spec:
+                options:
+                  colorMode: none
+                  graphMode: none
+                  justifyMode: auto
+                  orientation: horizontal
+                  percentChangeColorMode: standard
+                  reduceOptions:
+                    calcs:
+                    - mean
+                    fields: ""
+                    values: false
+                  showPercentChange: false
+                  textMode: auto
+                  wideLayout: true
+                fieldConfig:
+                  defaults:
+                    unit: none
+                    mappings:
+                    - type: special
+                      options:
+                        match: "null"
+                        result:
+                          text: N/A
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                  overrides: []
+        panel-27:
+          kind: Panel
+          spec:
+            id: 27
+            title: /acme/cert
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/acme/cert"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-28:
+          kind: Panel
+          spec:
+            id: 28
+            title: /acme/new-acct
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/acme/new-acct"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-29:
+          kind: Panel
+          spec:
+            id: 29
+            title: /acme/order
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/acme/order"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-30:
+          kind: Panel
+          spec:
+            id: 30
+            title: /acme/new-order
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/acme/new-order"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-31:
+          kind: Panel
+          spec:
+            id: 31
+            title: /acme/authz-v3
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/acme/authz-v3"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-32:
+          kind: Panel
+          spec:
+            id: 32
+            title: /acme/chall-v3
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/acme/chall-v3"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+        panel-33:
+          kind: Panel
+          spec:
+            id: 33
+            title: /acme/finalize
+            links: []
+            data:
+              kind: QueryGroup
+              spec:
+                queries:
+                - kind: PanelQuery
+                  spec:
+                    query:
+                      kind: DataQuery
+                      group: ""
+                      version: v0
+                      datasource:
+                        name: $Datasource
+                      spec:
+                        expr: >-
+                          sum(rate(certmanager_http_acme_client_request_count{path="/acme/finalize"}[2m]))
+                          BY (status)
+                        legendFormat: "{{status}}"
+                      labels:
+                        grafana.app/export-label: "-1"
+                    refId: A
+                    hidden: false
+                transformations: []
+                queryOptions: {}
+            vizConfig:
+              kind: VizConfig
+              group: timeseries
+              version: 12.3.1
+              spec:
+                options:
+                  dataLinks: []
+                  legend:
+                    calcs: []
+                    displayMode: list
+                    placement: bottom
+                    showLegend: true
+                  tooltip:
+                    hideZeros: false
+                    mode: multi
+                    sort: none
+                fieldConfig:
+                  defaults:
+                    unit: short
+                    thresholds:
+                      mode: absolute
+                      steps:
+                      - value: 0
+                        color: green
+                      - value: 80
+                        color: red
+                    color:
+                      mode: palette-classic
+                    custom:
+                      axisBorderShow: false
+                      axisCenteredZero: false
+                      axisColorMode: text
+                      axisLabel: ""
+                      axisPlacement: auto
+                      barAlignment: 0
+                      barWidthFactor: 0.6
+                      drawStyle: line
+                      fillOpacity: 10
+                      gradientMode: none
+                      hideFrom:
+                        legend: false
+                        tooltip: false
+                        viz: false
+                      insertNulls: false
+                      lineInterpolation: linear
+                      lineWidth: 1
+                      pointSize: 5
+                      scaleDistribution:
+                        type: linear
+                      showPoints: never
+                      showValues: false
+                      spanNulls: false
+                      stacking:
+                        group: A
+                        mode: none
+                      thresholdsStyle:
+                        mode: "off"
+                  overrides: []
+      layout:
+        kind: RowsLayout
+        spec:
+          rows:
+          - kind: RowsLayoutRow
+            spec:
+              title: Certificates
+              collapse: false
+              layout:
+                kind: GridLayout
+                spec:
+                  items:
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 0
+                      "y": 0
+                      width: 12
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-15
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 12
+                      "y": 0
+                      width: 12
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-13
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 0
+                      "y": 8
+                      width: 24
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-16
+          - kind: RowsLayoutRow
+            spec:
+              title: ACME Client
+              collapse: false
+              layout:
+                kind: GridLayout
+                spec:
+                  items:
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 0
+                      "y": 0
+                      width: 20
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-22
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 20
+                      "y": 0
+                      width: 4
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-26
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 0
+                      "y": 8
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-24
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 8
+                      "y": 8
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-27
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 16
+                      "y": 8
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-28
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 0
+                      "y": 16
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-29
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 8
+                      "y": 16
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-30
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 16
+                      "y": 16
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-31
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 0
+                      "y": 24
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-32
+                  - kind: GridLayoutItem
+                    spec:
+                      x: 8
+                      "y": 24
+                      width: 8
+                      height: 8
+                      element:
+                        kind: ElementReference
+                        name: panel-33
+      links: []
+      liveNow: false
+      preload: false
+      tags:
+      - k8s
+      timeSettings:
+        timezone: browser
+        from: now-24h
+        to: now
+        autoRefresh: ""
+        autoRefreshIntervals:
+        - 5s
+        - 10s
+        - 30s
+        - 1m
+        - 5m
+        - 15m
+        - 30m
+        - 1h
+        - 2h
+        - 1d
+        hideTimepicker: false
+        fiscalYearStartMonth: 0
+      title: cert-manager
+      variables:
+      - kind: DatasourceVariable
+        spec:
+          name: Datasource
+          pluginId: prometheus
+          refresh: onDashboardLoad
+          regex: prometheus
+          current:
+            text: ""
+            value: ""
+          options: []
+          multi: false
+          includeAll: false
+          label: Datasource
+          hide: dontHide
+          skipUrlSync: false
+          allowCustomValue: false
+      - kind: QueryVariable
+        spec:
+          name: Namespace
+          current:
+            text: ""
+            value: ""
+          hide: dontHide
+          refresh: onDashboardLoad
+          skipUrlSync: false
+          query:
+            kind: DataQuery
+            group: ""
+            version: v0
+            datasource:
+              name: $Datasource
+            spec:
+              __legacyStringValue: label_values(exported_namespace)
+            labels:
+              grafana.app/export-label: "-1"
+          regex: ""
+          sort: disabled
+          definition: label_values(exported_namespace)
+          options: []
+          multi: false
+          includeAll: true
+          allValue: .*
+          allowCustomValue: true
+      - kind: QueryVariable
+        spec:
+          name: Certificate
+          current:
+            text: ""
+            value: ""
+          hide: dontHide
+          refresh: onTimeRangeChanged
+          skipUrlSync: false
+          query:
+            kind: DataQuery
+            group: ""
+            version: v0
+            datasource:
+              name: $Datasource
+            spec:
+              __legacyStringValue: >-
+                label_values(certmanager_certificate_expiration_timestamp_seconds{exported_namespace=~"$Namespace"},name)
+            labels:
+              grafana.app/export-label: "-1"
+          regex: ""
+          sort: disabled
+          definition: >-
+            label_values(certmanager_certificate_expiration_timestamp_seconds{exported_namespace=~"$Namespace"},name)
+          options: []
+          multi: false
+          includeAll: true
+          allValue: .*
+          allowCustomValue: true
+      preferences:
+        layout:
+          kind: GridLayout
+          spec:
+            items: []
