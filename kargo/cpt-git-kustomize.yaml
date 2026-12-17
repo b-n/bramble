@@ -42,7 +42,8 @@ spec:
       path: ./out/${{ vars.appPath }}/kustomization.yaml
       updates:
       - key: ${{ vars.kustomizationKey }}
-        value: ${{ vars.resourcePrefix}}${{ commitFrom(vars.warehouseRepoURL).Tag }}${{ vars.resourceSuffix != " " ? vars.resourceSuffix : "" }}
+        value: |-
+          ${{ vars.resourcePrefix}}${{ commitFrom(vars.warehouseRepoURL).Tag }}${{ vars.resourceSuffix != " " ? vars.resourceSuffix : "" }}
   - uses: git-commit
     as: commit
     config:
