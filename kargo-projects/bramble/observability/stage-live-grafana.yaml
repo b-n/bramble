@@ -1,0 +1,33 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: live-grafana
+  labels:
+    home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble-observability"
+spec:
+  vars:
+  - name: appName
+    value: bramble-observability-grafana
+  - name: appPath
+    value: observability
+  - name: gitopsRepo
+    value: https://github.com/b-n/bramble.git
+  - name: resourcePrefix
+    value: "https://github.com/grafana/grafana-operator/releases/download/"
+  - name: resourceSuffix
+    value: "/kustomize-cluster_scoped.yaml"
+  - name: warehouseRepoURL
+    value: https://github.com/grafana/grafana-operator.git
+  promotionTemplate:
+    spec:
+      steps:
+      - task:
+          name: git-kustomize
+          kind: ClusterPromotionTask
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: observability-grafana
+    sources:
+      direct: true

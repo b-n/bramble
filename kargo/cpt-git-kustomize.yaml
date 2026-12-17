@@ -1,0 +1,65 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ClusterPromotionTask
+metadata:
+  name: git-kustomize
+spec:
+  vars:
+  - name: gitopsRepo
+  - name: appName
+  - name: appPath
+  - name: extPath
+    value: ext
+  - name: kustomizationKey
+    value: "resources.0"
+  - name: resourcePrefix
+  - name: resourceSuffix
+    value: ""
+  - name: warehouseRepoURL
+  steps:
+  - uses: git-clone
+    config:
+      repoURL: ${{ vars.gitopsRepo }}
+      checkout:
+      - branch: main
+        path: ./src
+      - branch: kargo-${{ vars.appName }}
+        path: ./out
+        create: true
+  - uses: git-clear
+    config:
+      path: ./out
+  - uses: copy
+    config:
+      inPath: ./src/${{ vars.appPath }}
+      outPath: ./out/${{ vars.appPath }}
+  - uses: copy
+    config:
+      inPath: ./src/${{ vars.extPath }}
+      outPath: ./out/${{ vars.extPath }}
+  - uses: yaml-update
+    as: update
+    config:
+      path: ./out/${{ vars.appPath }}/${{ vars.chartPath }}
+      updates:
+      - key: ${{ vars.yamlKey }}
+        value: ${{ vars.resourcePrefix}}${{ commitFrom(vars.warehouseRepoURL).Tag }}${{ vars.resourceSuffix }}
+  - uses: git-commit
+    as: commit
+    config:
+      path: ./out
+      message: ${{ task.outputs.update.commitMessage }}
+  - uses: git-push
+    config:
+      path: ./out
+  - uses: argocd-update
+    config:
+      apps:
+      - name: ${{ vars.appName }}
+        sources:
+        - repoURL: ${{ vars.gitopsRepo }}
+          desiredRevision: ${{ task.outputs.commit.commit }}
+  - uses: argocd-wait
+    config:
+      apps:
+      - name: ${{ vars.appName }}
+        waitFor: [health, operation, sync]
