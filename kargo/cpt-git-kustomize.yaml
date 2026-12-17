@@ -41,7 +41,7 @@ spec:
     config:
       path: ./out/${{ vars.appPath }}/${{ vars.chartPath }}
       updates:
-      - key: ${{ vars.yamlKey }}
+      - key: ${{ vars.kustomizationKey }}
         value: ${{ vars.resourcePrefix}}${{ commitFrom(vars.warehouseRepoURL).Tag }}${{ vars.resourceSuffix }}
   - uses: git-commit
     as: commit
