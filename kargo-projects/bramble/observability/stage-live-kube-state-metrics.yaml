@@ -18,7 +18,7 @@ spec:
   - name: resourceSuffix
     value: " "
   - name: warehouseRepoURL
-    value: https://github.com/grafana/grafana-operator.git
+    value: https://github.com/kubernetes/kube-state-metrics.git
   promotionTemplate:
     spec:
       steps:
