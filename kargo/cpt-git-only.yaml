@@ -1,0 +1,54 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: ClusterPromotionTask
+metadata:
+  name: git-only
+spec:
+  vars:
+  - name: gitopsRepo
+  - name: appName
+  - name: appPath
+  - name: warehouse
+  - name: extPath
+    value: ext
+  steps:
+  - uses: git-clone
+    config:
+      repoURL: ${{ vars.gitopsRepo }}
+      checkout:
+      - branch: main
+        path: ./src
+      - branch: kargo-${{ vars.appName }}
+        path: ./out
+        create: true
+  # Clean the stage branch of the service
+  - uses: git-clear
+    config:
+      path: ./out
+  - uses: copy
+    config:
+      inPath: ./src/${{ vars.appPath }}
+      outPath: ./out/${{ vars.appPath }}
+  - uses: copy
+    config:
+      inPath: ./src/${{ vars.extPath }}
+      outPath: ./out/${{ vars.extPath }}
+  - uses: git-commit
+    as: commit
+    config:
+      path: ./out
+      message: Updating ${{ vars.appName }} from git
+  - uses: git-push
+    config:
+      path: ./out
+  - uses: argocd-update
+    config:
+      apps:
+      - name: ${{ vars.appName }}
+        sources:
+        - repoURL: ${{ vars.gitopsRepo }}
+          desiredRevision: ${{ task.outputs.commit.commit }}
+  - uses: argocd-wait
+    config:
+      apps:
+      - name: ${{ vars.appName }}
+        waitFor: [health, operation, sync]
