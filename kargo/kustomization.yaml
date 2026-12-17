@@ -13,6 +13,7 @@ resources:
 - cpt-containers.yaml
 - cpt-helmchart-https.yaml
 - cpt-helmchart-oci.yaml
+- cpt-helmchart-git-only.yaml
 
 generators:
 - |-
