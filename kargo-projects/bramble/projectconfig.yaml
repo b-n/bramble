@@ -8,4 +8,5 @@ spec:
       name: glob:live-*
       matchLabels:
         home.bramble/allow-auto-promotion: "true"
+        home.bramble/kargo-project: "bramble"
     autoPromotionEnabled: true

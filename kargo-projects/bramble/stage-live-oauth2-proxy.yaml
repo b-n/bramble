@@ -4,6 +4,7 @@ metadata:
   name: live-oauth2-proxy
   labels:
     home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble"
 spec:
   vars:
   - name: appName

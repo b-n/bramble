@@ -4,6 +4,7 @@ metadata:
   name: live-immich
   labels:
     home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble"
 spec:
   vars:
   - name: appName
