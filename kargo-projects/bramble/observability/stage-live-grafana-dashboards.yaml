@@ -13,8 +13,6 @@ spec:
     value: observability/grafana-dashboards
   - name: gitopsRepo
     value: https://github.com/b-n/bramble.git
-  - name: warehouse
-    value: observability-grafana-dashboards
   promotionTemplate:
     spec:
       steps:

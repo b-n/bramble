@@ -9,13 +9,13 @@ resources:
 - stage-live-grafana-dashboards.yaml
 # - stage-live-grafana.yaml
 # - stage-live-kube-state-metrics.yaml
-# - stage-live-node-exporter.yaml
-# - stage-live-prometheus.yaml
+- stage-live-node-exporter.yaml
+- stage-live-prometheus.yaml
 - warehouse-grafana-dashboards.yaml
 # - warehouse-grafana.yaml
 # - warehouse-kube-state-metrics.yaml
-# - warehouse-node-exporter.yaml
-# - warehouse-prometheus.yaml
+- warehouse-node-exporter.yaml
+- warehouse-prometheus.yaml
 
 generators:
 - |-

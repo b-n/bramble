@@ -7,7 +7,6 @@ spec:
   - name: gitopsRepo
   - name: appName
   - name: appPath
-  - name: warehouse
   - name: extPath
     value: ext
   steps:

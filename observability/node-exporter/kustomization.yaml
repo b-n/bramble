@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: kube-system
 
 images:
-- name: prom/node-exporter
+- name: docker.io/prom/node-exporter
   newTag: v1.11.1
 
 resources:
