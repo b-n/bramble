@@ -16,7 +16,7 @@ spec:
   - name: resourcePrefix
     value: "https://github.com/kubernetes/kube-state-metrics//examples/standard?timeout=120&ref="
   - name: resourceSuffix
-    value: ""
+    value: " "
   - name: warehouseRepoURL
     value: https://github.com/grafana/grafana-operator.git
   promotionTemplate:
