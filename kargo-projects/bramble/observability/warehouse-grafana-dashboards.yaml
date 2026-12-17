@@ -1,0 +1,14 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: observability-grafana-dashboards
+spec:
+  subscriptions:
+  - git:
+      repoURL: https://github.com/b-n/bramble.git
+      branch: main
+      commitSelectionStrategy: NewestFromBranch
+      includePaths:
+      - "observability/grafana-dashboards"
+      excludePaths:
+      - "glob:*.md"
