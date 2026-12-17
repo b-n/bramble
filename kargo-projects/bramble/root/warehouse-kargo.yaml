@@ -6,7 +6,7 @@ spec:
   subscriptions:
   - chart:
       repoURL: oci://ghcr.io/akuity/kargo-charts/kargo
-      constriants: ^1
+      semverConstraint: ^1
       discoveryLimit: 20
   - git:
       repoURL: https://github.com/b-n/bramble.git
