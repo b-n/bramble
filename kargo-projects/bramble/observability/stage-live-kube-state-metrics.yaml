@@ -15,6 +15,8 @@ spec:
     value: https://github.com/b-n/bramble.git
   - name: resourcePrefix
     value: "https://github.com/kubernetes/kube-state-metrics//examples/standard?timeout=120&ref="
+  - name: resourceSuffix
+    value: ""
   - name: warehouseRepoURL
     value: https://github.com/grafana/grafana-operator.git
   promotionTemplate:
