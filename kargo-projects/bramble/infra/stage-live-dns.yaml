@@ -1,0 +1,27 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: live-dns
+  labels:
+    home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble-infra"
+spec:
+  vars:
+  - name: appName
+    value: bramble-infra-dns
+  - name: appPath
+    value: infra/dns
+  - name: gitopsRepo
+    value: https://github.com/b-n/bramble.git
+  promotionTemplate:
+    spec:
+      steps:
+      - task:
+          name: containers
+          kind: ClusterPromotionTask
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: infra-dns
+    sources:
+      direct: true
