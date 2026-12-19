@@ -12,18 +12,22 @@ resources:
 - stage-live-headscale.yaml
 - stage-live-homeassistant.yaml
 - stage-live-immich.yaml
+- stage-live-kargo-projects.yaml
 - stage-live-kargo.yaml
 - stage-live-keycloak.yaml
 - stage-live-oauth2-proxy.yaml
+- stage-live-observability.yaml
 - warehouse-adguard.yaml
 - warehouse-arr.yaml
 - warehouse-cert-manager.yaml
 - warehouse-headscale.yaml
 - warehouse-homeassistant.yaml
 - warehouse-immich.yaml
+- warehouse-kargo-projects.yaml
 - warehouse-kargo.yaml
 - warehouse-keycloak.yaml
 - warehouse-oauth2-proxy.yaml
+- warehouse-observabilty.yaml
 
 generators:
 - |-
