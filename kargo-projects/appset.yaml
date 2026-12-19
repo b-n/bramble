@@ -9,7 +9,7 @@ spec:
   generators:
   - git:
       repoURL: https://github.com/b-n/bramble.git
-      revision: main
+      revision: kargo-bramble-kargo-projects
       directories:
       - path: "kargo-projects/*/*/"
   syncPolicy:
