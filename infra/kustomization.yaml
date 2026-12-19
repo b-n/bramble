@@ -9,8 +9,5 @@ resources:
 - node-rpi2.yaml
 # Traefik
 - helmchartconfig-traefik.yaml
-# NFS
-- helmchart-nfs.yaml
-- ns-nfs.yaml
 # Other resources
 - appset.yaml
