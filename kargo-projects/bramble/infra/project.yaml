@@ -1,4 +1,4 @@
 apiVersion: kargo.akuity.io/v1alpha1
 kind: Project
 metadata:
-  name: kp-bramble-observability
+  name: kp-bramble-infra
