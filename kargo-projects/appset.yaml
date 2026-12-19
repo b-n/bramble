@@ -11,12 +11,12 @@ spec:
       repoURL: https://github.com/b-n/bramble.git
       revision: main
       directories:
-      - path: "kargo-projects/*"
+      - path: "kargo-projects/*/*/"
   syncPolicy:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: "bramble-kargo-project-{{ .path.basename }}"
+      name: "bramble-kargo-project-{{ index .path.segments 1 }}-{{ index .path.segments 2 }}"
     spec:
       project: bramble
       source:
