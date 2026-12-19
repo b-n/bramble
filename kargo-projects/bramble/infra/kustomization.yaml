@@ -10,10 +10,12 @@ resources:
 - stage-live-dns.yaml
 - stage-live-nfs.yaml
 - stage-live-prometheus-operator.yaml
+- stage-live-system-upgrade.yaml
 - stage-live-web.yaml
 - warehouse-dns.yaml
 - warehouse-nfs.yaml
 - warehouse-prometheus-operator.yaml
+- warehouse-system-upgrade.yaml
 - warehouse-web.yaml
 
 generators:
