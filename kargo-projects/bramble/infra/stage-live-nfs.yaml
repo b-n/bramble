@@ -10,7 +10,7 @@ spec:
   - name: appName
     value: bramble-infra-nfs
   - name: appPath
-    value: nfs
+    value: infra/nfs
   - name: gitopsRepo
     value: https://github.com/b-n/bramble.git
   - name: chartUrl
