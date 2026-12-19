@@ -1,0 +1,72 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: PromotionTask
+metadata:
+  name: infra-system-upgrade
+spec:
+  vars:
+  - name: gitopsRepo
+  - name: appName
+  - name: appPath
+  - name: extPath
+    value: ext
+  - name: warehouseRepoURL
+    value: "https://www.github.com/rancher/system-upgrade-controller"
+  steps:
+  - uses: git-clone
+    config:
+      repoURL: ${{ vars.gitopsRepo }}
+      checkout:
+      - branch: main
+        path: ./src
+      - branch: kargo-${{ vars.appName }}
+        path: ./out
+        create: true
+  - uses: git-clear
+    config:
+      path: ./out
+  - uses: copy
+    config:
+      inPath: ./src/${{ vars.appPath }}
+      outPath: ./out/${{ vars.appPath }}
+  - uses: copy
+    config:
+      inPath: ./src/${{ vars.extPath }}
+      outPath: ./out/${{ vars.extPath }}
+  - uses: yaml-update
+    as: update-crd
+    config:
+      path: ./out/${{ vars.appPath }}/kustomization.yaml
+      updates:
+      - key: "resources.0"
+        value: |-
+          https://github.com/rancher/system-upgrade-controller/releases/${{ commitFrom(vars.warehouseRepoURL).Tag }}/download/crd.yaml
+  - uses: yaml-update
+    as: update-controller
+    config:
+      path: ./out/${{ vars.appPath }}/kustomization.yaml
+      updates:
+      - key: "resources.1"
+        value: |-
+          https://github.com/rancher/system-upgrade-controller/releases/${{ commitFrom(vars.warehouseRepoURL).Tag }}/download/system-upgrade-controller.yaml
+  - uses: git-commit
+    as: commit
+    config:
+      path: ./out
+      message: |-
+        ${{ task.outputs.update-crd.commitMessage }}
+        ${{ task.outputs.update-controller.commitMessage }}
+  - uses: git-push
+    config:
+      path: ./out
+  - uses: argocd-update
+    config:
+      apps:
+      - name: ${{ vars.appName }}
+        sources:
+        - repoURL: ${{ vars.gitopsRepo }}
+          desiredRevision: ${{ task.outputs.commit.commit }}
+  - uses: argocd-wait
+    config:
+      apps:
+      - name: ${{ vars.appName }}
+        waitFor: [health, operation, sync]
