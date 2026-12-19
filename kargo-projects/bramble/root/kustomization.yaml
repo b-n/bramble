@@ -12,6 +12,7 @@ resources:
 - stage-live-headscale.yaml
 - stage-live-homeassistant.yaml
 - stage-live-immich.yaml
+- stage-live-infra.yaml
 - stage-live-kargo-projects.yaml
 - stage-live-kargo.yaml
 - stage-live-keycloak.yaml
@@ -23,6 +24,7 @@ resources:
 - warehouse-headscale.yaml
 - warehouse-homeassistant.yaml
 - warehouse-immich.yaml
+- warehouse-infra.yaml
 - warehouse-kargo-projects.yaml
 - warehouse-kargo.yaml
 - warehouse-keycloak.yaml
