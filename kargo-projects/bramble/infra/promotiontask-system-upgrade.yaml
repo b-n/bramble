@@ -39,10 +39,10 @@ spec:
       updates:
       - key: "resources.0"
         value: |-
-          https://raw.githubusercontent.com/rancher/system-upgrade-controller/refs/tags/${{ commitFrom(vars.warehouseRepoURL).Tag }}/crd.yaml
+          https://github.com/rancher/system-upgrade-controller/releases/download/${{ commitFrom(vars.warehouseRepoURL).Tag }}/crd.yaml
       - key: "resources.1"
         value: |-
-          https://raw.githubusercontent.com/rancher/system-upgrade-controller/refs/tags/${{ commitFrom(vars.warehouseRepoURL).Tag }}/system-upgrade-controller.yaml
+          https://github.com/rancher/system-upgrade-controller/releases/download/${{ commitFrom(vars.warehouseRepoURL).Tag }}/system-upgrade-controller.yaml
   - uses: git-commit
     as: commit
     config:
