@@ -16,7 +16,7 @@ spec:
           restartPolicy: Never
           containers:
           - name: hetzner-dns-updater
-            image: alpine/curl:latest # REPLACEME
+            image: docker.io/alpine/curl:latest # REPLACEME
             envFrom:
             - configMapRef:
                 name: hetzner-dns-config

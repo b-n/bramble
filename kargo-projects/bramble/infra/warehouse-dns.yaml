@@ -5,7 +5,7 @@ metadata:
 spec:
   subscriptions:
   - image:
-      repoURL: alpine/curl
+      repoURL: docker.io/alpine/curl
       discoveryLimit: 20
       imageSelectionStrategy: SemVer
       cacheByTag: true

@@ -16,7 +16,3 @@ configMapGenerator:
 - name: hetzner-dns-scripts
   files:
   - update-dns.sh
-
-images:
-- name: alpine/curl
-  newTag: 8.14.1
