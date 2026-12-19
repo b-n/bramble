@@ -10,7 +10,7 @@ spec:
   - name: extPath
     value: ext
   - name: warehouseRepoURL
-    value: "https://www.github.com/rancher/system-upgrade-controller"
+    value: "https://github.com/rancher/system-upgrade-controller.git"
   steps:
   - uses: git-clone
     config:
