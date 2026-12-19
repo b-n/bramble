@@ -1,0 +1,35 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: live-nfs
+  labels:
+    home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble-infra"
+spec:
+  vars:
+  - name: appName
+    value: bramble-infra-nfs
+  - name: appPath
+    value: nfs
+  - name: gitopsRepo
+    value: https://github.com/b-n/bramble.git
+  - name: chartUrl
+    value: https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner
+  - name: chartName
+    value: nfs-subdir-external-provisioner
+  - name: warehouse
+    value: nfs
+  - name: versionPrefix
+    value: ""
+  promotionTemplate:
+    spec:
+      steps:
+      - task:
+          name: helmchart-https
+          kind: ClusterPromotionTask
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: nfs
+    sources:
+      direct: true
