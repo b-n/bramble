@@ -8,8 +8,10 @@ resources:
 - projectconfig.yaml
 - stage-live-dns.yaml
 - stage-live-nfs.yaml
+- stage-live-prometheus-operator.yaml
 - warehouse-dns.yaml
 - warehouse-nfs.yaml
+- warehouse-prometheus-operator.yaml
 
 generators:
 - |-

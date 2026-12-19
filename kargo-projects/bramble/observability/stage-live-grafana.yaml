@@ -10,7 +10,7 @@ spec:
   - name: appName
     value: bramble-observability-grafana
   - name: appPath
-    value: observability
+    value: observability/grafana
   - name: gitopsRepo
     value: https://github.com/b-n/bramble.git
   - name: resourcePrefix
