@@ -1,0 +1,12 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- https://github.com/rancher/system-upgrade-controller/releases/download/v0.21.1/crd.yaml
+- https://github.com/rancher/system-upgrade-controller/releases/download/v0.21.1/system-upgrade-controller.yaml
+- plan-upgrade-control-plane.yaml
+- plan-upgrade-agent.yaml
+
+patches:
+- path: deployment-system-upgrade-controller.patch.yaml

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hetzner-dns-config
+data:
+  HETZNER_DNS_CONFIGMAP_STATE: hetzner-dns-state
+  HETZNER_DNS_ZONE: bennaylor.dev
+  HETZNER_DNS_NAMES: "thuis,adguard,arr,nas,*.arr,immich,keycloak,wg,grafana,prometheus,argocd,kargo"

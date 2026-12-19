@@ -1,0 +1,13 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+# Nodes
+- node-bramble.yaml
+- node-rpi1.yaml
+- node-rpi2.yaml
+# Traefik
+- helmchartconfig-traefik.yaml
+# Other resources
+- appset.yaml
