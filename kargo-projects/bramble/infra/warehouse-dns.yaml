@@ -18,6 +18,6 @@ spec:
       branch: main
       commitSelectionStrategy: NewestFromBranch
       includePaths:
-      - "observability/node-exporter"
+      - "infra/dns"
       excludePaths:
       - "glob:*.md"
