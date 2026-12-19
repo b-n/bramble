@@ -1,0 +1,61 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: Grafana
+metadata:
+  name: grafana
+  namespace: observability
+  labels:
+    instance: "grafana"
+spec:
+  config:
+    auth.generic_oauth:
+      enabled: "true"
+      name: Keycloak-OAuth
+      allow_sign_up: "true"
+      client_id: grafana
+      client_secret: ${KEYCLOAK_CLIENT_SECRET}
+      scopes: openid profile email offline_access roles
+      email_attribute_path: email
+      login_attribute_path: username
+      name_attribute_path: full_name
+      auth_url: https://keycloak.bennaylor.dev/realms/master/protocol/openid-connect/auth
+      token_url: https://keycloak.bennaylor.dev/realms/master/protocol/openid-connect/token
+      api_url: https://keycloak.bennaylor.dev/realms/master/protocol/openid-connect/userinfo
+      role_attribute_path: "contains(resource_access.grafana.roles[*], 'admin') && 'Admin' || contains(resource_access.grafana.roles[*], 'editor') && 'Editor' || 'Viewer'"
+      allow_assign_grafana_admin: "true"
+    server:
+      enable_gzip: "true"
+      root_url: https://grafana.bennaylor.dev/
+    unified_alerting:
+      enabled: "false"
+    log.console:
+      level: info
+  # Grafana is almost entirely stateless, apart from grafana.db which might hold some user prefs
+  persistentVolumeClaim:
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 10Gi
+      storageClassName: nfs
+  deployment:
+    spec:
+      strategy:
+        type: Recreate
+      template:
+        spec:
+          containers:
+          - name: grafana
+            envFrom:
+            - secretRef:
+                name: grafana-env
+            resources:
+              requests:
+                cpu: 200m
+                memory: 512Mi
+              limits:
+                memory: 512Mi
+          volumes:
+          - name: grafana-data
+            persistentVolumeClaim:
+              claimName: grafana-pvc
