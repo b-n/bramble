@@ -16,7 +16,8 @@ spec:
     preserveResourcesOnDeletion: true
   template:
     metadata:
-      name: "bramble-kargo-project-{{ index .path.segments 1 }}-{{ index .path.segments 2 }}"
+      name: |-
+        bramble-kargo-project-{{ index .path.segments 1 }}-{{ index .path.segments 2 }}
     spec:
       project: bramble
       source:
