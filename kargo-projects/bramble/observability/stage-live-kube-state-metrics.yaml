@@ -10,7 +10,7 @@ spec:
   - name: appName
     value: bramble-observability-kube-state-metrics
   - name: appPath
-    value: observability
+    value: observability/kube-state-metrics
   - name: gitopsRepo
     value: https://github.com/b-n/bramble.git
   - name: resourcePrefix
