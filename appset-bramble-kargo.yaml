@@ -12,8 +12,6 @@ spec:
       revision: main
       directories:
       - path: "*"
-      - path: "infra"
-        exclude: true
       - path: "ext"
         exclude: true
       - path: "argocd"
