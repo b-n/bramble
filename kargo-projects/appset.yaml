@@ -11,7 +11,7 @@ spec:
       repoURL: https://github.com/b-n/bramble.git
       revision: kargo-bramble-kargo-projects
       directories:
-      - path: "kargo-projects/*/*/"
+      - path: "kargo-projects/*/*"
   syncPolicy:
     preserveResourcesOnDeletion: true
   template:
