@@ -1,0 +1,27 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: live-node-exporter
+  labels:
+    home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble-observability"
+spec:
+  vars:
+  - name: appName
+    value: bramble-observability-node-exporter
+  - name: appPath
+    value: observability/node-exporter
+  - name: gitopsRepo
+    value: https://github.com/b-n/bramble.git
+  promotionTemplate:
+    spec:
+      steps:
+      - task:
+          name: containers
+          kind: ClusterPromotionTask
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: observability-node-exporter
+    sources:
+      direct: true

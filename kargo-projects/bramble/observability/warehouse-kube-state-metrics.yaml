@@ -1,0 +1,20 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: observability-kube-state-metrics
+spec:
+  subscriptions:
+  - git:
+      repoURL: "https://github.com/kubernetes/kube-state-metrics.git"
+      commitSelectionStrategy: SemVer
+      allowTagsRegexes:
+      - "v2\\.[0-9]+\\.[0-9]+$"
+      blobless: true
+  - git:
+      repoURL: https://github.com/b-n/bramble.git
+      branch: main
+      commitSelectionStrategy: NewestFromBranch
+      includePaths:
+      - "observability/kube-state-metrics"
+      excludePaths:
+      - "glob:*.md"
