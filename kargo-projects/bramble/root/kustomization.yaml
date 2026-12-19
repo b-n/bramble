@@ -27,7 +27,7 @@ resources:
 - warehouse-kargo.yaml
 - warehouse-keycloak.yaml
 - warehouse-oauth2-proxy.yaml
-- warehouse-observabilty.yaml
+- warehouse-observability.yaml
 
 generators:
 - |-
