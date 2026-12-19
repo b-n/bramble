@@ -8,7 +8,7 @@ metadata:
 spec:
   vars:
   - name: appName
-    value: bramble-observability
+    value: bramble-kargo-projects
   - name: appPath
     value: kargo-projects
   - name: gitopsRepo
