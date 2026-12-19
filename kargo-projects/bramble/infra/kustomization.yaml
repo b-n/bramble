@@ -6,12 +6,15 @@ namespace: kp-bramble-infra
 resources:
 - project.yaml
 - projectconfig.yaml
+- promotiontask-system-upgrade.yaml
 - stage-live-dns.yaml
 - stage-live-nfs.yaml
 - stage-live-prometheus-operator.yaml
+- stage-live-web.yaml
 - warehouse-dns.yaml
 - warehouse-nfs.yaml
 - warehouse-prometheus-operator.yaml
+- warehouse-web.yaml
 
 generators:
 - |-
