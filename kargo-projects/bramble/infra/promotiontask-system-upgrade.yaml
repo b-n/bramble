@@ -33,18 +33,13 @@ spec:
       inPath: ./src/${{ vars.extPath }}
       outPath: ./out/${{ vars.extPath }}
   - uses: yaml-update
-    as: update-crd
+    as: update
     config:
       path: ./out/${{ vars.appPath }}/kustomization.yaml
       updates:
       - key: "resources.0"
         value: |-
           https://github.com/rancher/system-upgrade-controller/releases/${{ commitFrom(vars.warehouseRepoURL).Tag }}/download/crd.yaml
-  - uses: yaml-update
-    as: update-controller
-    config:
-      path: ./out/${{ vars.appPath }}/kustomization.yaml
-      updates:
       - key: "resources.1"
         value: |-
           https://github.com/rancher/system-upgrade-controller/releases/${{ commitFrom(vars.warehouseRepoURL).Tag }}/download/system-upgrade-controller.yaml
@@ -52,9 +47,7 @@ spec:
     as: commit
     config:
       path: ./out
-      message: |-
-        ${{ task.outputs.update-crd.commitMessage }}
-        ${{ task.outputs.update-controller.commitMessage }}
+      message: ${{ task.outputs.update.commitMessage }}
   - uses: git-push
     config:
       path: ./out
