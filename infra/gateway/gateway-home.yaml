@@ -1,0 +1,18 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gateway-home
+spec:
+  gatewayClassName: traefik
+  listeners:
+  - name: web
+    port: 9080
+    protocol: HTTP
+    hostname: "*.home"
+    allowedRoutes:
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            home.bramble/gateway-home-access: "true"
