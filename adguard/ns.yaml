@@ -4,3 +4,4 @@ metadata:
   name: adguard
   labels:
     home.bramble/gateway-public-access: "true"
+    home.bramble/gateway-home-access: "true"
