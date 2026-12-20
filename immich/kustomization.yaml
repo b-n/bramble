@@ -17,8 +17,6 @@ resources:
 - ../ext/iscsi
 - ../ext/middlewares
 - ns.yaml
-- certificate.yaml
-- gateway.yaml
 - httproute.yaml
 - httproute-local.yaml
 # Postgres
