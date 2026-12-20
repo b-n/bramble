@@ -1,0 +1,27 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: live-gateway
+  labels:
+    home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble-infra"
+spec:
+  vars:
+  - name: appName
+    value: bramble-infra-gateway
+  - name: appPath
+    value: infra/gateway
+  - name: gitopsRepo
+    value: https://github.com/b-n/bramble.git
+  promotionTemplate:
+    spec:
+      steps:
+      - task:
+          name: git-only
+          kind: ClusterPromotionTask
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: infra-gateway
+    sources:
+      direct: true
