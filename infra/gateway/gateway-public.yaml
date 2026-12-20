@@ -9,7 +9,8 @@ spec:
   - name: websecure
     port: 9443
     protocol: HTTPS
-    hostname: "*.bennaylor.dev"
+    # Suffix match, so matches any domain ending in .bennaylor.dev
+    hostname: ".bennaylor.dev"
     tls:
       mode: Terminate
       certificateRefs:
@@ -23,7 +24,3 @@ spec:
         selector:
           matchLabels:
             home.bramble/gateway-public-access: "true"
-  - name: web
-    port: 9080
-    protocol: HTTP
-    hostname: "*.home"

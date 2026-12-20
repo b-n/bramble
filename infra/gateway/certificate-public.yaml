@@ -6,6 +6,7 @@ spec:
   secretName: public-tls
   dnsNames:
   - "*.bennaylor.dev"
+  - "*.arr.bennaylor.dev"
   issuerRef:
     name: acme
     kind: ClusterIssuer
