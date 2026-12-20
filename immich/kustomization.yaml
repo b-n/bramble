@@ -12,7 +12,7 @@ images:
 - name: docker.io/valkey/valkey
   newTag: 9.1.0
 - name: ghcr.io/immich-app/postgres
-  newTag: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+  newTag: 19-vectorchord1.5.0
 
 resources:
 - ../ext/iscsi
