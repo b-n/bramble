@@ -5,9 +5,10 @@ metadata:
   name: adguard-local
 spec:
   parentRefs:
-  - group: gateway.networking.k8s.io
+  - name: gateway-public
+    namespace: kube-system
+    group: gateway.networking.k8s.io
     kind: Gateway
-    name: adguard
   hostnames:
   - adguard.home
   rules:
