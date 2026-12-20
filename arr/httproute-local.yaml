@@ -7,7 +7,8 @@ spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
-    name: arr
+    name: gateway-home
+    namespace: kube-system
   hostnames:
   - arr.home
   - transmission.arr.home

@@ -21,8 +21,6 @@ resources:
 - pvc-jellyfin-config-cache.yaml
 - pvc-media.yaml
 # Gateway and routes
-- certificate.yaml
-- gateway.yaml
 - httproute-local.yaml
 - httproute-public.yaml
 # Root web
