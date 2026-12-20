@@ -1,11 +1,10 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: public
+  name: public-arr
 spec:
-  secretName: public-tls
+  secretName: public-arr-tls
   dnsNames:
-  - "*.bennaylor.dev"
   - "*.arr.bennaylor.dev"
   issuerRef:
     name: acme
