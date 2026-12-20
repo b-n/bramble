@@ -3,9 +3,7 @@ kind: Kustomization
 namespace: headscale
 resources:
 # Dependencies: infra
-- gateway.yaml
 - httproute.yaml
-- certificate.yaml
 - ../ext/middlewares
 # Main deployment
 - statefulset-headscale.yaml
