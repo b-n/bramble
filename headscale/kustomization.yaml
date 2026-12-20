@@ -5,6 +5,7 @@ kind: Kustomization
 namespace: headscale
 
 resources:
+- ns.yaml
 # Dependencies: infra
 - httproute.yaml
 - ../ext/middlewares
