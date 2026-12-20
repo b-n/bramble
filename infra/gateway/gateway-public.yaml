@@ -23,7 +23,6 @@ spec:
         selector:
           matchLabels:
             home.bramble/gateway-public-access: "true"
-
   - name: web
     port: 9080
     protocol: HTTP
