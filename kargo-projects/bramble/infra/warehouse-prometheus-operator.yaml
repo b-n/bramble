@@ -15,6 +15,6 @@ spec:
       branch: main
       commitSelectionStrategy: NewestFromBranch
       includePaths:
-      - "observability/grafana"
+      - "infra/prometheus-operator"
       excludePaths:
       - "glob:*.md"
