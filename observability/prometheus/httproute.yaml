@@ -7,8 +7,8 @@ spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
-    name: observability
-    sectionName: websecure-prometheus
+    name: gateway-public
+    namespace: kube-system
   hostnames:
   - prometheus.bennaylor.dev
   rules:

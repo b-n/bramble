@@ -5,10 +5,8 @@ kind: Kustomization
 namespace: infra
 
 resources:
-- certificate-nas.yaml
 - ns.yaml
 - ../../ext/middlewares/
-- gateway.yaml
 - httproute-local.yaml
 - httproute-public.yaml
 # NAS

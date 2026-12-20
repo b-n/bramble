@@ -6,8 +6,6 @@ namespace: homeassistant
 resources:
 # Generic resources
 - ../ext/middlewares/
-- certificate.yaml
-- gateway.yaml
 - ns.yaml
 # Homeassistant
 - configmap-homeassistant-env.yaml

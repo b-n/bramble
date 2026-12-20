@@ -6,8 +6,8 @@ spec:
   parentRefs:
   - group: gateway.networking.k8s.io
     kind: Gateway
-    name: kargo
-    sectionName: websecure
+    name: gateway-public
+    namespace: kube-system
   hostnames:
   - kargo.bennaylor.dev
   rules:

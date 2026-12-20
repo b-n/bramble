@@ -4,6 +4,4 @@ kind: Kustomization
 resources:
 - appset.yaml
 - ns.yaml
-- gateway.yaml
 - ../ext/middlewares
-- certificate.yaml

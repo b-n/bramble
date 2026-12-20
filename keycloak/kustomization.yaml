@@ -10,10 +10,8 @@ images:
 
 resources:
 # Dependencies: infra
-- gateway.yaml
 - httproute.yaml
 - httproute-local.yaml
-- certificate.yaml
 - ../ext/middlewares
 # Dependencies: postgres
 - configmap-postgres.yaml
