@@ -6,12 +6,11 @@ namespace: argocd
 
 resources:
 - https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.7/manifests/install.yaml
+- ns.yaml
 - appproject-bramble.yaml
 - appproject-techwerkers-k3s.yaml
 - app-bramble.yaml
 - app-techwerkers-k3s.yaml
-- gateway.yaml
-- certificate.yaml
 - httproute.yaml
 
 patches:
@@ -33,4 +32,3 @@ generators:
   files:
   - secret-age.enc.yaml
   - secret-argocd-dex-credentials.enc.yaml
-  - secret-cluster-bramble.enc.yaml

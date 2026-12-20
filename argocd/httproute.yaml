@@ -5,7 +5,8 @@ metadata:
   name: argocd-public
 spec:
   parentRefs:
-  - name: argocd
+  - name: gateway-public
+    namespace: kube-system
     group: gateway.networking.k8s.io
     kind: Gateway
     sectionName: websecure
