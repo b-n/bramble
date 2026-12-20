@@ -8,6 +8,8 @@ spec:
   - group: gateway.networking.k8s.io
     kind: Gateway
     name: keycloak
+    name: gateway-public
+    namespace: kube-system
   hostnames:
   - keycloak.bennaylor.dev
   rules:

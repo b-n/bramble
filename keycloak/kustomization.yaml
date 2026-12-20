@@ -7,10 +7,8 @@ images:
   digest: sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
 resources:
 # Dependencies: infra
-- gateway.yaml
 - httproute.yaml
 - httproute-local.yaml
-- certificate.yaml
 - ../ext/middlewares
 # Dependencies: postgres
 - configmap-postgres.yaml
