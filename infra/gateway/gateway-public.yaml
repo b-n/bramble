@@ -17,6 +17,13 @@ spec:
         kind: Secret
         name: public-tls
         namespace: kube-system
+    allowedRoutes:
+      namespaces:
+        from: Selector
+        selector:
+          matchLabels:
+            home.bramble/gateway-public-access: "true"
+
   - name: web
     port: 9080
     protocol: HTTP
