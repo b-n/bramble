@@ -9,6 +9,7 @@ images:
   newTag: 26.6.3
 
 resources:
+- ns.yaml
 # Dependencies: infra
 - httproute.yaml
 - httproute-local.yaml
