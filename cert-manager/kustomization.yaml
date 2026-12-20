@@ -5,5 +5,19 @@ kind: Kustomization
 resources:
 - clusterissuer.yaml
 - gateway-issuer.yaml
+- helmchart-webhook-hetzner.yaml
 - helmchart.yaml
 - servicemonitor.yaml
+
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: cert-manager-ksops
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secret-webhook-hetzner.enc.yaml

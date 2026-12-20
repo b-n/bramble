@@ -1,0 +1,17 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: cert-manager-webhook-hetzner
+  namespace: kube-system
+spec:
+  repo: https://charts.hetzner.cloud
+  chart: cert-manager-webhook-hetzner
+  version: v0.8.0
+  targetNamespace: cert-manager
+  valuesContent: |-
+    resources:
+      requests:
+        cpu: 100m
+        memory: 32Mi
+      limits:
+        memory: 32Mi

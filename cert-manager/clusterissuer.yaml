@@ -15,3 +15,14 @@ spec:
             kind: Gateway
             name: cert-manager-issuer
             namespace: cert-manager
+    - dns01:
+        webhook:
+          groupName: acme.hetzner.com
+          solverName: hetzner
+          config:
+            tokenSecretKeyRef:
+              name: hetzner-secret
+              key: token
+      selector:
+        dnsNames:
+        - "*.bennaylor.dev"
