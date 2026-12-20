@@ -6,4 +6,5 @@ namespace: kube-system
 
 resources:
 - gateway-public.yaml
+- gateway-home.yaml
 - certificate-public.yaml
