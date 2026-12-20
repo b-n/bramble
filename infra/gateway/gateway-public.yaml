@@ -9,14 +9,16 @@ spec:
   - name: websecure
     port: 9443
     protocol: HTTPS
-    # Suffix match, so matches any domain ending in .bennaylor.dev
-    hostname: ".bennaylor.dev"
     tls:
       mode: Terminate
       certificateRefs:
       - group: ""
         kind: Secret
         name: public-tls
+        namespace: kube-system
+      - group: ""
+        kind: Secret
+        name: public-arr-tls
         namespace: kube-system
     allowedRoutes:
       namespaces:
