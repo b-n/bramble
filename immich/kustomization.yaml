@@ -6,8 +6,8 @@ images:
   newTag: 9.2.2
   digest: sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91
 - name: ghcr.io/immich-app/immich-machine-learning
-  newTag: v4.0.0
-  digest: sha256:bf48002b2d1a0e0a63fd4c9d9f43e554fc92c3f488bcf11952f3efe33fb5ca87
+  newTag: v4.0.1
+  digest: sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5
 - name: ghcr.io/immich-app/immich-server
   newTag: v4.0.0
   digest: sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
