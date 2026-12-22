@@ -6,8 +6,8 @@ images:
   newTag: 12.4ubu2604-ls64
   digest: sha256:56ebae1f05cf14eee21da9321bc7e00f68c3522ac47091adb38b6104182710b9
 - name: lscr.io/linuxserver/prowlarr
-  newTag: 3.1.0
-  digest: sha256:1aa1afd6c10534389d0659d61108d9a5a983dff0e7e03e39c93b53a64c2df0e0
+  newTag: 3.2.1
+  digest: sha256:e89b1e7cabe90c1764742170febaaf01bb8feb2e59c1bbcdb76a3db20fd33c3f
 - name: lscr.io/linuxserver/transmission
   newTag: 4.1.5
   digest: sha256:1e4550fd5a2ad828a77b80f7ebdebf1d28d1b442f6047a9dd4c307e4a3666a2a
