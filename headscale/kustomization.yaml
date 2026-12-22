@@ -33,8 +33,8 @@ generators:
   - secret-headplane.enc.yaml
 images:
 - name: ghcr.io/juanfont/headscale
-  newTag: v0.29.8
-  digest: sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0
+  newTag: v0.29.9
+  digest: sha256:283bc78297214ae91da36c90ac0ee71c81a98afc2d47e0f4bd1eecde049ae1c8
 - name: ghcr.io/tale/headplane
   newTag: 0.8.3
   digest: sha256:47ce50f6e8fe91431166083a0f0b57310a111d0a76472b4a7ecb8a662fb0e6d6
