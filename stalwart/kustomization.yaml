@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: stalwart
+images:
+- name: docker.io/stalwartlabs/stalwart
+  newTag: v1.3.2
+  digest: sha256:387e8b7a1ff8b51356c67b7f9df2e4832d6f9015ed17237324a5d0207619028a
+resources:
+# - httproute-public.yaml
+- ns.yaml
+- statefulset.yaml
+- service-mail.yaml
+- service-web.yaml
+- ../ext/middlewares

@@ -1,0 +1,83 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: stalwart-stalwart
+spec:
+  selector:
+    matchLabels:
+      app: stalwart-stalwart
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: stalwart-stalwart
+    spec:
+      containers:
+      - name: stalwart
+        image: docker.io/stalwart/stalwarthome:latest # Overridden
+        ports:
+        - containerPort: 25
+          name: smtp
+          protocol: TCP
+        - containerPort: 465
+          name: smtp-tls
+          protocol: TCP
+        - containerPort: 993
+          name: imap-tls
+          protocol: TCP
+        - containerPort: 995
+          name: pop3-tls
+          protocol: TCP
+        - containerPort: 4190
+          name: managesieve
+          protocol: TCP
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        volumeMounts:
+        - mountPath: /etc/stalwart
+          name: stalwart-etc
+        - mountPath: /var/lib/stalwart
+          name: stalwart-db
+        - mountPath: /data
+          name: stalwart-data
+        resources:
+          requests:
+            memory: 256Mi
+          limits:
+            memory: 256Mi
+      nodeSelector:
+        home.bramble/has-storage: "true"
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: stalwart-etc
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      storageClassName: local-path
+      resources:
+        requests:
+          storage: 32Mi
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: stalwart-db
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      storageClassName: local-path
+      resources:
+        requests:
+          storage: 512Mi
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: stalwart-data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      storageClassName: nfs
+      resources:
+        requests:
+          storage: 10Gi
