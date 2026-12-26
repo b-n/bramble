@@ -8,7 +8,7 @@ images:
   newTag: v1.3.2
 
 resources:
-# - httproute-public.yaml
+- httproute-web.yaml
 - ns.yaml
 - statefulset.yaml
 - service-mail.yaml
