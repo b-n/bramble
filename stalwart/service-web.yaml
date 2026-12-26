@@ -4,7 +4,7 @@ kind: Service
 metadata:
   name: stalwart-web
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: stalwart-stalwart
   ports:
