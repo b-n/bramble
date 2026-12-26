@@ -18,6 +18,7 @@ resources:
 - stage-live-keycloak.yaml
 - stage-live-oauth2-proxy.yaml
 - stage-live-observability.yaml
+- stage-live-stalwart.yaml
 - warehouse-adguard.yaml
 - warehouse-arr.yaml
 - warehouse-cert-manager.yaml
@@ -30,6 +31,7 @@ resources:
 - warehouse-keycloak.yaml
 - warehouse-oauth2-proxy.yaml
 - warehouse-observability.yaml
+- warehouse-stalwart.yaml
 
 generators:
 - |-
