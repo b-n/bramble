@@ -27,3 +27,15 @@ spec:
         dnsNames:
         - "*.bennaylor.dev"
         - "*.arr.bennaylor.dev"
+    - dns01:
+        webhook:
+          groupName: acme.hetzner.com
+          solverName: hetzner
+          config:
+            tokenSecretKeyRef:
+              name: hetzner-btfg-secret
+              key: token
+      selector:
+        dnsNames:
+        - "btfg.nl"
+        - "*.btfg.nl"

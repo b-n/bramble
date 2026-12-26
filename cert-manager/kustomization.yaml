@@ -21,3 +21,4 @@ generators:
           path: ksops
   files:
   - ./secret-webhook-hetzner.enc.yaml
+  - ./secret-webhook-hetzner-btfg.enc.yaml
