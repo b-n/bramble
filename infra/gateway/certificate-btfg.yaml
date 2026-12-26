@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: btfg
+spec:
+  secretName: btfg-tls
+  dnsNames:
+  - "btfg.nl"
+  - "*.btfg.nl"
+  issuerRef:
+    name: acme
+    kind: ClusterIssuer
