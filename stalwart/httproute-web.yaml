@@ -19,6 +19,6 @@ spec:
     backendRefs:
     - group: ""
       kind: Service
-      name: stalwart-stalwart
+      name: stalwart-web
       port: 8080
       weight: 1
