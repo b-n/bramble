@@ -6,6 +6,8 @@ namespace: kube-system
 
 resources:
 - certificate-arr.yaml
+- certificate-btfg.yaml
 - certificate-public.yaml
+- gateway-btfg.yaml
 - gateway-home.yaml
 - gateway-public.yaml

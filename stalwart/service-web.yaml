@@ -1,0 +1,14 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stalwart-web
+spec:
+  type: LoadBalancer
+  selector:
+    app: stalwart-stalwart
+  ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
