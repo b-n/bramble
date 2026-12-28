@@ -3,8 +3,8 @@ kind: Kustomization
 namespace: stalwart
 images:
 - name: docker.io/stalwartlabs/stalwart
-  newTag: v1.3.2
-  digest: sha256:387e8b7a1ff8b51356c67b7f9df2e4832d6f9015ed17237324a5d0207619028a
+  newTag: v1.4.0
+  digest: sha256:268bd7156574885e3ef61bda9875a3cf264210461a006930543af978854c1353
 resources:
 - httproute-web.yaml
 - ns.yaml
