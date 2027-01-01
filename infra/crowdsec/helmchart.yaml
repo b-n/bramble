@@ -1,0 +1,65 @@
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: crowdsec
+  namespace: kube-system
+spec:
+  repo: https://crowdsecurity.github.io/helm-charts
+  chart: crowdsec
+  version:  2.0.0-rc.1
+  targetNamespace: crowdsec
+  createNamespace: false
+  valuesContent: |-
+    container_runtime: containerd
+    agent:
+      acquisition:
+        - namespace: kube-system
+          podName: traefik-*
+          program: traefik
+          poll_without_inotify: true
+      env:
+        - name: COLLECTIONS
+          value: "crowdsecurity/traefik"
+      nodeSelector:
+        "home.bramble/node-type": "head"
+    # lapi:
+    #   env:
+    #     - name: ENROLL_KEY
+    #       valueFrom:
+    #         secretKeyRef:
+    #           name: crowdsec-env
+    #           key: ENROLL_KEY
+    #     - name: ENROLL_INSTANCE_NAME
+    #       value: "bramble"
+    #     - name: ENROLL_TAGS
+    #       value: "k3s"
+    ## config.yaml.local is the configuration file used by the Security Engine itself
+    config:
+      config.yaml.local: |
+        api:
+          client:
+            unregister_on_exit: true
+          server:
+            auto_registration:
+              enabled: true
+              token: "${REGISTRATION_TOKEN}" # /!\ Do not modify this variable (auto-generated and handled by the chart)
+              allowed_ranges: # /!\ Make sure to adapt to the pod IP ranges used by your cluster
+                - "127.0.0.1/32"
+                - "192.168.0.0/16"
+                - "10.0.0.0/8"
+                - "172.16.0.0/12"
+        # We use the standard SQLite database. More docs:
+        #   https://docs.crowdsec.net/docs/local_api/database/
+        # db_config:
+        #   type: postgresql
+        #   user: crowdsec
+        #   password: ${DB_PASSWORD}
+        #   db_name: crowdsec
+        #   host: <database-host>
+        #   flush:
+        #     bouncers_autodelete:
+        #       api_key: 1h
+        #     agents_autodelete:
+        #       login_password: 6h
+        #       cert: 6h
