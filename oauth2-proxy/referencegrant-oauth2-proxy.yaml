@@ -26,6 +26,9 @@ spec:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
     namespace: observability
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: crowdsec
   to:
   - group: ""
     kind: Service
