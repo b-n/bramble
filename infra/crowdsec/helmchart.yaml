@@ -7,7 +7,7 @@ metadata:
 spec:
   repo: https://crowdsecurity.github.io/helm-charts
   chart: crowdsec
-  version:  2.0.0-rc.1
+  version:  0.24.3
   targetNamespace: crowdsec
   createNamespace: false
   valuesContent: |-
