@@ -6,6 +6,24 @@ resources:
 - helmchart.yaml
 - ns.yaml
 - service-nodeport.yaml
+# crowdsec-web-ui
+- ../../ext/middlewares/
+- configmap-crowdsec-web-ui-env.yaml
+- statefulset-crowdsec-web-ui.yaml
+- service-crowdsec-web-ui.yaml
+- httproute-crowdsec-public.yaml
+- httproute-crowdsec-local.yaml
+
+patches:
+# Needed because we don't set namespace here
+- target:
+    group: traefik.io
+    version: v1alpha1
+    kind: Middleware
+  patch: |-
+    - op: add
+      path: /metadata/namespace
+      value: crowdsec
 
 generators:
 - |-
@@ -18,4 +36,4 @@ generators:
         exec:
           path: ksops
   files:
-  - ./secret-crowdsec-env.enc.yaml
+  - ./secret-crowdsec-web-ui-env.enc.yaml
