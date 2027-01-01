@@ -8,11 +8,12 @@ spec:
       repoURL: https://crowdsecurity.github.io/helm-charts
       name: crowdsec
       discoveryLimit: 20
+      semverConstraint: ^0
   - git:
       repoURL: https://github.com/b-n/bramble.git
       branch: main
       commitSelectionStrategy: NewestFromBranch
       includePaths:
-      - "infra/nfs"
+      - "infra/crowdsec"
       excludePaths:
       - "glob:*.md"
