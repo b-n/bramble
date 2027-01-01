@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: crowdsec-web-ui
+  namespace: crowdsec
+  labels:
+    app: crowdsec-web-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crowdsec-web-ui
+  template:
+    metadata:
+      labels:
+        app: crowdsec-web-ui
+    spec:
+      containers:
+      - name: crowdsec-web-ui
+        image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.17
+        envFrom:
+        - configMapRef:
+            name: crowdsec-web-ui-env
+        - secretRef:
+            name: crowdsec-web-ui-env
+        ports:
+        - name: http
+          containerPort: 3000
+        volumeMounts:
+        - name: data
+          mountPath: /app/data
+        resources:
+          requests:
+            memory: 256Mi
+          limits:
+            memory: 512Mi
+      nodeSelector:
+        home.bramble/has-storage: "true"
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      storageClassName: local-path
+      resources:
+        requests:
+          storage: 1Gi
