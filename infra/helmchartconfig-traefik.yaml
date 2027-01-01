@@ -49,8 +49,9 @@ spec:
     logs:
       general:
         level: INFO
-      access:
-        enabled: true
+    accessLog:
+      enabled: true
+      format: json
 
     service:
       spec:
