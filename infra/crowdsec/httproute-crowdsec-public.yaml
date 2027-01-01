@@ -29,6 +29,17 @@ spec:
   - matches:
     - path:
         type: PathPrefix
+        value: /api/
+    backendRefs:
+    - group: ""
+      kind: Service
+      name: crowdsec-web-ui
+      port: 3000
+      weight: 1
+  # CrowdSec Web UI
+  - matches:
+    - path:
+        type: PathPrefix
         value: /
     backendRefs:
     - group: ""
