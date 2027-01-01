@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: crowdsec-lapi-nodeport
+  namespace: crowdsec
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector:
+    k8s-app: crowdsec
+    type: lapi
+    version: v1
+  ports:
+  - name: lapi
+    protocol: TCP
+    port: 8080
+    targetPort: 8080
+    nodePort: 30080

@@ -7,12 +7,14 @@ resources:
 - project.yaml
 - projectconfig.yaml
 - promotiontask-system-upgrade.yaml
+- stage-live-crowdsec.yaml
 - stage-live-dns.yaml
 - stage-live-gateway.yaml
 - stage-live-nfs.yaml
 - stage-live-prometheus-operator.yaml
 - stage-live-system-upgrade.yaml
 - stage-live-web.yaml
+- warehouse-crowdsec.yaml
 - warehouse-dns.yaml
 - warehouse-gateway.yaml
 - warehouse-nfs.yaml

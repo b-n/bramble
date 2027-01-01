@@ -1,0 +1,35 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: live-crowdsec
+  labels:
+    home.bramble/allow-auto-promotion: "true"
+    home.bramble/kargo-project: "bramble-infra"
+spec:
+  vars:
+  - name: appName
+    value: bramble-infra-crowdsec
+  - name: appPath
+    value: infra/crowdsec
+  - name: gitopsRepo
+    value: https://github.com/b-n/bramble.git
+  - name: chartUrl
+    value: https://crowdsecurity.github.io/helm-charts
+  - name: chartName
+    value: crowdsec
+  - name: warehouse
+    value: crowdsec
+  - name: versionPrefix
+    value: ""
+  promotionTemplate:
+    spec:
+      steps:
+      - task:
+          name: helmchart-https
+          kind: ClusterPromotionTask
+  requestedFreight:
+  - origin:
+      kind: Warehouse
+      name: crowdsec
+    sources:
+      direct: true
