@@ -1,0 +1,21 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: btfg
+
+images:
+- name: mirror.gcr.io/lipanski/docker-static-website
+  newTag: 2.6.0
+
+resources:
+- ns.yaml
+- httproute.yaml
+- httproute-www.yaml
+- deployment-web.yaml
+- service-web.yaml
+
+configMapGenerator:
+- name: btfg-web
+  files:
+  - index.html
