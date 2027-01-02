@@ -6,7 +6,7 @@ metadata:
 spec:
   type: LoadBalancer
   selector:
-    app: stalwart-mail
+    app: stalwart-stalwart
   ports:
   - name: smtp
     protocol: TCP
