@@ -19,6 +19,6 @@ spec:
     backendRefs:
     - group: ""
       kind: Service
-      name: stalwart-bulkwark
+      name: stalwart-bulwark
       port: 3000
       weight: 1
