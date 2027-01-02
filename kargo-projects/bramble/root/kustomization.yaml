@@ -8,6 +8,7 @@ resources:
 - projectconfig.yaml
 - stage-live-adguard.yaml
 - stage-live-arr.yaml
+- stage-live-btfg.yaml
 - stage-live-cert-manager.yaml
 - stage-live-headscale.yaml
 - stage-live-homeassistant.yaml
@@ -21,6 +22,7 @@ resources:
 - stage-live-stalwart.yaml
 - warehouse-adguard.yaml
 - warehouse-arr.yaml
+- warehouse-btfg.yaml
 - warehouse-cert-manager.yaml
 - warehouse-headscale.yaml
 - warehouse-homeassistant.yaml
