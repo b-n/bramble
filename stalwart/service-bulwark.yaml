@@ -1,0 +1,14 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stalwart-bulwark
+spec:
+  type: ClusterIP
+  selector:
+    app: stalwart-bulwark
+  ports:
+  - name: http
+    protocol: TCP
+    port: 3000
+    targetPort: 3000
