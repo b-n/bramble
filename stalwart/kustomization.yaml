@@ -6,7 +6,8 @@ images:
   newTag: v1.4.0
   digest: sha256:268bd7156574885e3ef61bda9875a3cf264210461a006930543af978854c1353
 - name: ghcr.io/bulwarkmail/webmail
-  newTag: v1.26.1
+  newTag: v1.26.4
+  digest: sha256:10d73a087b6bb1843372854cc3906f77c7b167d31dbba9bdb0dd8f0c27b1f632
 resources:
 - ../ext/middlewares
 - ns.yaml
