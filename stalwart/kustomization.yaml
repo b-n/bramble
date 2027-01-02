@@ -18,3 +18,4 @@ resources:
 # Bulwark
 - httproute-webmail.yaml
 - statefulset-bulwark.yaml
+- service-bulwark.yaml
