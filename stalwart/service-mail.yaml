@@ -4,6 +4,7 @@ kind: Service
 metadata:
   name: stalwart-mail
 spec:
+  externalTrafficPolicy: Local
   type: LoadBalancer
   selector:
     app: stalwart-stalwart
