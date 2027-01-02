@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: btfg-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: btfg-web
+  template:
+    metadata:
+      labels:
+        app: btfg-web
+    spec:
+      containers:
+      - name: btfg-web
+        image: mirror.gcr.io/lipanski/docker-static-website:latest
+        ports:
+        - containerPort: 3000
+          protocol: TCP
+          name: http
+        volumeMounts:
+        - name: static-site
+          mountPath: /home/static
+        resources:
+          requests:
+            memory: 16Mi
+          limits:
+            memory: 16Mi
+      volumes:
+      - name: static-site
+        configMap:
+          name: btfg-web
