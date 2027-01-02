@@ -6,11 +6,17 @@ namespace: stalwart
 images:
 - name: docker.io/stalwartlabs/stalwart
   newTag: v1.3.2
+- name: ghcr.io/bulwarkmail/webmail
+  newTag: v1.26.1
 
 resources:
-- httproute-web.yaml
+- ../ext/middlewares
 - ns.yaml
-- statefulset.yaml
+# Stalwart
+- httproute-web.yaml
+- statefulset-stalwart.yaml
 - service-mail.yaml
 - service-web.yaml
-- ../ext/middlewares
+# Bulwark
+- httproute-webmail.yaml
+- statefulset-bulwark.yaml

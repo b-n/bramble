@@ -1,0 +1,43 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: stalwart-bulwark
+spec:
+  selector:
+    matchLabels:
+      app: stalwart-bulwark
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: stalwart-bulwark
+    spec:
+      containers:
+      - name: stalwart
+        image: ghcr.io/bulwarkmail/webmail:latest # Overridden
+        ports:
+        - containerPort: 3000
+          name: http
+          protocol: TCP
+        volumeMounts:
+        - mountPath: /app/data
+          name: stalwart-bulwark-data
+        resources:
+          requests:
+            memory: 256Mi
+          limits:
+            memory: 256Mi
+      nodeSelector:
+        home.bramble/has-storage: "true"
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: stalwart-bulwark-data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      storageClassName: local-path
+      resources:
+        requests:
+          storage: 1Gi
